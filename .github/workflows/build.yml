@@ -80,8 +80,8 @@ jobs:
         push: true
         platforms: linux/amd64,linux/arm64
         tags: |
-          ghcr.io/requarks/wiki:3.0.0-alpha
-          ghcr.io/requarks/wiki:${{ env.REL_VERSION }}
+          ghcr.io/get2knowio/newcleus:3.0.0-alpha
+          ghcr.io/get2knowio/newcleus:${{ env.REL_VERSION }}
 
     - name: Prepare build archive
       run: |
@@ -93,13 +93,13 @@ jobs:
         cd _dist/server
         pnpm install --prod --frozen-lockfile
         cd -
-        find ./_dist/ -printf "%P\n" | tar -czf wiki-js.tar.gz --no-recursion -C ./_dist/ -T -
+        find ./_dist/ -printf "%P\n" | tar -czf newcleus.tar.gz --no-recursion -C ./_dist/ -T -
 
     - name: Upload Build Artifact
       uses: actions/upload-artifact@v4
       with:
         name: build
-        path: wiki-js.tar.gz
+        path: newcleus.tar.gz
 
   windows:
     name: Windows Build
@@ -126,7 +126,7 @@ jobs:
     - name: Extract Build
       run: |
         mkdir -p win
-        tar -xzf $env:GITHUB_WORKSPACE\build\wiki-js.tar.gz -C $env:GITHUB_WORKSPACE\win --exclude=server/node_modules
+        tar -xzf $env:GITHUB_WORKSPACE\build\newcleus.tar.gz -C $env:GITHUB_WORKSPACE\win --exclude=server/node_modules
 
     - name: Install Dependencies
       run: pnpm install --prod --frozen-lockfile
@@ -134,11 +134,10 @@ jobs:
 
     - name: Create Bundle
       shell: pwsh
-      run: Compress-Archive -Path $env:GITHUB_WORKSPACE\win\* -DestinationPath wiki-js-windows.zip
+      run: Compress-Archive -Path $env:GITHUB_WORKSPACE\win\* -DestinationPath newcleus-windows.zip
 
     - name: Upload Build Artifact
       uses: actions/upload-artifact@v4
       with:
         name: build-win
-        path: wiki-js-windows.zip
-
+        path: newcleus-windows.zip
